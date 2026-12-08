@@ -1,0 +1,713 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grade 1 – English &amp; Math – First Term Exam (Model B)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f2a44; --muted:#5d6b85; --blue:#2f6fd6; --blue-d:#2459ad; --soft:#eef4ff;
+  --line:#c9d6ea; --accent:#f2a516; --green:#1f9d6b; --red:#d64545; --bg:#f6f9ff;
+  --emoji:"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif;
+}
+body.math{--blue:#7a4fd6;--blue-d:#5b37a8;--soft:#f3eeff}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{font-family:"Andika",system-ui,sans-serif;color:var(--ink);background:var(--bg);font-size:20px;line-height:1.4;min-height:100vh}
+button{font-family:inherit;color:inherit;cursor:pointer}
+.wrap{max-width:860px;margin:0 auto;padding:14px 14px 40px}
+.emo{font-family:var(--emoji);line-height:1}
+
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.bar .title{font-weight:700;color:var(--blue);font-size:18px;flex:1;min-width:0}
+.pill{border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:5px 12px;font-size:15px;display:flex;align-items:center;gap:6px}
+.pill.on{border-color:var(--green);background:#e9f8f1}
+.progress{height:12px;background:#e2e9f5;border-radius:99px;overflow:hidden;margin:4px 0 14px}
+.progress>div{height:100%;background:var(--blue);border-radius:99px;transition:width .3s}
+
+.card{background:#fff;border:2px solid var(--line);border-radius:22px;padding:18px 20px 22px;box-shadow:0 4px 0 #dfe7f4}
+.sec{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
+.sec .badge{background:var(--soft);color:var(--blue-d);border:1.5px solid var(--blue);border-radius:999px;padding:3px 12px;font-size:15px;font-weight:700}
+.sec .count{color:var(--muted);font-size:15px;margin-left:auto}
+.prompt{display:flex;align-items:center;gap:12px;font-size:25px;font-weight:700;margin:6px 0 14px}
+.spk{flex:none;width:48px;height:48px;border-radius:50%;border:2px solid var(--blue);background:var(--soft);font-size:22px;display:inline-flex;align-items:center;justify-content:center;font-family:var(--emoji)}
+.spk.sm{width:36px;height:36px;font-size:16px;border-width:1.5px}
+.speaking{animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(47,111,214,.5)}50%{box-shadow:0 0 0 9px rgba(47,111,214,0)}}
+
+.stage{text-align:center;margin:6px 0 16px}
+.big{font-size:76px;font-weight:700;line-height:1.1}
+.pic{font-size:90px}
+.word{font-size:56px;font-weight:700;letter-spacing:6px}
+.sentence{font-size:32px;font-weight:700}
+.sentence .gap{display:inline-block;min-width:90px;border-bottom:4px solid var(--ink);margin:0 6px}
+.eq{font-size:58px;font-weight:700;letter-spacing:4px}
+.eq .gap{display:inline-block;min-width:70px;border-bottom:5px solid var(--ink);margin-left:8px}
+.row-emo{font-family:var(--emoji);font-size:46px;letter-spacing:4px;line-height:1.25}
+.grp{display:inline-flex;flex-direction:column;gap:6px;font-family:var(--emoji);font-size:44px;line-height:1}
+.grp .r{display:flex;gap:8px;justify-content:center}
+.fade{opacity:.25;position:relative}
+.plus{font-size:44px;font-weight:700;margin:0 14px;vertical-align:middle}
+.blocks{display:inline-flex;align-items:flex-end;gap:6px}
+.rod{display:inline-flex;flex-direction:column;gap:2px}
+.cell{width:18px;height:18px;background:#5aa0ff;border:1.5px solid #2459ad;border-radius:2px}
+.cube{width:18px;height:18px;background:#ffb84d;border:1.5px solid #c4850d;border-radius:2px}
+.ones{display:grid;grid-template-columns:repeat(2,18px);gap:2px;margin-left:10px}
+.listen-btn{font-size:24px;font-weight:700;border:3px solid var(--blue);background:var(--soft);border-radius:20px;padding:16px 30px;display:inline-flex;gap:12px;align-items:center}
+.listen-btn .emo{font-size:46px}
+.ordinal{display:flex;justify-content:center;gap:14px;font-family:var(--emoji);font-size:54px}
+.ordinal span{display:flex;flex-direction:column;align-items:center}
+.ordinal small{font-family:"Andika",sans-serif;font-size:14px;color:var(--muted)}
+
+.choices{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:12px}
+.choice{position:relative;border:2.5px solid var(--line);background:#fff;border-radius:18px;padding:16px 10px 14px;font-size:30px;font-weight:700;min-height:96px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;transition:transform .08s}
+.choice:active{transform:scale(.97)}
+.choice:hover{border-color:#8fb1ea}
+.choice.sel{border-color:var(--blue);background:var(--soft);box-shadow:0 0 0 3px rgba(47,111,214,.25)}
+.choice .emo{font-size:50px}
+.choice .lbl{font-size:15px;color:var(--muted);font-weight:400}
+.choice.long{font-size:24px}
+.choice .spk{position:absolute;top:5px;right:5px;width:30px;height:30px;font-size:14px}
+.choices.wide{grid-template-columns:1fr}
+.choices.wide .choice{flex-direction:row;justify-content:flex-start;padding-left:22px;padding-right:56px;min-height:72px;text-align:left}
+.choices.wide .choice .spk{top:50%;transform:translateY(-50%)}
+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.chips .choice{min-height:84px;font-size:26px;padding-top:28px}
+.hint{color:var(--muted);font-size:17px;margin:-4px 0 12px}
+
+.story{background:#fffaf0;border:2px solid var(--accent);border-radius:16px;padding:12px 16px;margin-bottom:14px;font-size:22px;line-height:1.6}
+.story .hd{display:flex;align-items:center;gap:10px;font-weight:700;margin-bottom:4px}
+
+.slots{min-height:78px;border:2.5px dashed var(--blue);border-radius:16px;padding:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-bottom:8px;background:#f8fbff}
+.slots .ph{color:var(--muted);font-size:17px}
+.tok{border:2px solid var(--blue);background:var(--soft);border-radius:12px;padding:8px 18px;font-size:28px;font-weight:700}
+.tok.used{visibility:hidden}
+.pool{display:flex;flex-wrap:wrap;gap:12px;justify-content:center}
+
+/* number pad */
+.numbox{margin:0 auto 12px;width:180px;height:84px;border:3px solid var(--blue);border-radius:16px;font-size:52px;font-weight:700;display:flex;align-items:center;justify-content:center;background:#fff}
+.numbox.empty{color:#b8c4d8}
+.pad{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;max-width:520px;margin:0 auto}
+.pad button{height:64px;border-radius:14px;border:2px solid var(--line);background:#fff;font-size:30px;font-weight:700}
+.pad button:active{background:var(--soft)}
+.pad .del{background:#fff1f1;border-color:#f0b2b2;color:var(--red);font-size:24px}
+
+.nav{display:flex;gap:12px;margin-top:18px}
+.btn{border:none;border-radius:16px;padding:14px 24px;font-size:21px;font-weight:700;background:var(--blue);color:#fff;box-shadow:0 4px 0 var(--blue-d)}
+.btn:active{transform:translateY(2px);box-shadow:0 2px 0 var(--blue-d)}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue);box-shadow:none}
+.btn.green{background:var(--green);box-shadow:0 4px 0 #157551}
+.btn.orange{background:var(--accent);box-shadow:0 4px 0 #c4850d}
+.btn:disabled{opacity:.4;cursor:default}
+.grow{flex:1}
+
+.hero{text-align:center}
+.hero h1{color:var(--blue);margin:6px 0 2px;font-size:32px}
+.hero .sub{color:var(--muted);margin-bottom:14px}
+.form{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:16px 0}
+.form label{font-size:16px;color:var(--muted);display:flex;flex-direction:column;gap:4px;text-align:left}
+.form input{font-family:inherit;font-size:21px;border:2px solid var(--line);border-radius:12px;padding:10px 12px}
+.form input:focus{outline:none;border-color:var(--blue)}
+.subjects{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:14px 0}
+.subj{border:3px solid var(--line);border-radius:20px;padding:16px;background:#fff;text-align:center;display:flex;flex-direction:column;gap:6px;align-items:center}
+.subj .emo{font-size:54px}
+.subj b{font-size:26px}
+.subj small{color:var(--muted);font-size:15px}
+.subj.en{border-color:#2f6fd6;background:#f2f7ff}
+.subj.ma{border-color:#7a4fd6;background:#f7f2ff}
+.subj .st{font-size:15px;font-weight:700;border-radius:99px;padding:3px 12px;background:#fff;border:1.5px solid var(--line)}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px;text-align:left;font-size:17px;margin:12px 0}
+.parts div{background:var(--soft);border-radius:12px;padding:8px 12px}
+.ar{direction:rtl;font-family:system-ui,sans-serif;font-size:16px;color:var(--muted);text-align:center;margin-top:8px}
+.notice{background:#fff4e0;border:1.5px solid var(--accent);border-radius:12px;padding:8px 12px;font-size:16px;margin:10px 0}
+
+.grid-nums{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+.grid-nums button{width:46px;height:46px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:700;font-size:17px}
+.grid-nums button.done{background:var(--soft);border-color:var(--blue)}
+.grid-nums button.miss{background:#fff1f1;border-color:var(--red);color:var(--red)}
+.score-big{font-size:70px;font-weight:700;color:var(--blue);line-height:1}
+.stars{font-family:var(--emoji);font-size:46px;letter-spacing:4px;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:17px;margin:10px 0}
+td,th{border:1px solid var(--line);padding:7px 10px;text-align:left}
+th{background:var(--soft)}
+.rv{border:1.5px solid var(--line);border-radius:12px;padding:8px 12px;margin-bottom:8px;font-size:17px}
+.rv.ok{border-color:#9bd8bf;background:#f2fbf7}
+.rv.bad{border-color:#f0b2b2;background:#fff6f6}
+.rv b.c{color:var(--green)} .rv b.w{color:var(--red)}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 18px;border-radius:12px;font-size:17px;opacity:0;transition:opacity .2s;pointer-events:none}
+.toast.show{opacity:1}
+
+@media (max-width:560px){
+  body{font-size:18px}
+  .prompt{font-size:21px}
+  .big{font-size:62px}.pic{font-size:76px}.word{font-size:44px}.sentence{font-size:25px}.eq{font-size:44px}
+  .grp{font-size:26px}.row-emo{font-size:34px}.ordinal{font-size:40px;gap:8px}
+  .choices{grid-template-columns:repeat(auto-fit,minmax(90px,1fr))}
+  .choice{font-size:25px}
+  .form,.subjects{grid-template-columns:1fr}
+  .tok{font-size:23px;padding:6px 14px}
+  .hide-sm{display:none}
+  .pill{font-size:13px;padding:4px 9px}
+  .pad button{height:56px;font-size:26px}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ============================================================
+   VISUAL HELPERS (used inside question content)
+   ============================================================ */
+const grp = (e, n, fade = 0) => {
+  const cells = Array.from({length:n}, (_, i) => `<span class="${i >= n - fade ? "fade" : ""}">${e}</span>`);
+  const rows = []; for (let i = 0; i < cells.length; i += 5) rows.push(`<div class="r">${cells.slice(i, i + 5).join("")}</div>`);
+  return `<div class="grp">${rows.join("")}</div>`;
+};
+const blocks = (t, o) => `<div class="blocks">${Array.from({length:t}, () => `<div class="rod">${'<div class="cell"></div>'.repeat(10)}</div>`).join("")}${o ? `<div class="ones">${'<div class="cube"></div>'.repeat(o)}</div>` : ""}</div>`;
+const shp = (k) => {
+  const f = 'fill="#ffd166" stroke="#1f2a44" stroke-width="3"';
+  const body = {
+    triangle:`<polygon points="40,6 74,70 6,70" ${f}/>`,
+    square:`<rect x="10" y="10" width="60" height="60" ${f}/>`,
+    rectangle:`<rect x="2" y="20" width="76" height="40" ${f}/>`,
+    circle:`<circle cx="40" cy="40" r="33" ${f}/>`,
+    hexagon:`<polygon points="22,8 58,8 76,40 58,72 22,72 4,40" ${f}/>`,
+  }[k];
+  return `<svg width="80" height="80" viewBox="0 0 80 80">${body}</svg>`;
+};
+const rib = (w, col) => `<div style="height:22px;width:${w}px;max-width:100%;background:${col};border-radius:6px"></div>`;
+
+/* ============================================================
+   ENGLISH – MODEL B
+   ============================================================ */
+const L = (ch) => ({t: ch, say: "letter " + ch.toUpperCase()});
+const W = (t, e) => ({t, e, say: t});
+const T = (t) => ({t, say: t});
+
+const ENGLISH = {
+  id:"english", name:"English", full:"English Language Arts", icon:"🔤", cls:"en",
+  story:{ title:"The Red Hen", pic:"🐔",
+    text:"Kim has a hen. The hen is red. It lives in a box on a farm. Every day, the hen lays an egg. Kim takes the egg to Mom. Mom makes a big cake. Yum!" },
+  sections:[
+    {id:"abc",   title:"ABC Order",         icon:"🔤"},
+    {id:"end",   title:"Ending Sounds",     icon:"🔚"},
+    {id:"cvc",   title:"Read the Word",     icon:"📗"},
+    {id:"listen",title:"Listen and Choose", icon:"👂"},
+    {id:"syl",   title:"Syllables (Claps)", icon:"👏"},
+    {id:"sight", title:"Sight Words",       icon:"👀"},
+    {id:"caps",  title:"Capital Letters",   icon:"🔠"},
+    {id:"verbs", title:"Verbs",             icon:"🏃"},
+    {id:"reading",title:"Reading",          icon:"📖"},
+    {id:"order", title:"Build the Sentence",icon:"🧩"},
+    {id:"plural",title:"One or More",       icon:"🔢"},
+  ],
+  q:[
+    {sec:"abc", type:"mcq", prompt:"What letter comes after:", big:"b", say:"What letter comes after b?", choices:["a","c","d"].map(L), answer:1},
+    {sec:"abc", type:"mcq", prompt:"What letter comes before:", big:"m", say:"What letter comes before m?", choices:["n","k","l"].map(L), answer:2},
+    {sec:"abc", type:"mcq", prompt:"Which letter is missing?", big:"a  b  _  d", say:"a, b, blank, d. Which letter is missing?", choices:["e","c","f"].map(L), answer:1},
+    {sec:"abc", type:"mcq", prompt:"Which letter is missing?", big:"p  q  _  s", say:"p, q, blank, s. Which letter is missing?", choices:["r","t","o"].map(L), answer:0},
+    {sec:"abc", type:"mcq", prompt:"Which letters are in ABC order?", say:"Which letters are in A B C order?", wide:true,
+      choices:[{t:"b  a  c",say:"b, a, c"},{t:"a  b  c",say:"a, b, c"},{t:"c  b  a",say:"c, b, a"}], answer:1},
+
+    ...[["bus","🚌",["s","b","u"],0],["dog","🐶",["d","g","o"],1],["sun","🌞",["s","m","n"],2],["hat","🎩",["t","h","p"],0],["bed","🛏️",["b","t","d"],2]]
+      .map(([w,e,ch,a]) => ({sec:"end", type:"mcq", prompt:"What is the LAST sound?", pic:e, key:w,
+        say:`This is a ${w}. What is the last sound in ${w}?`, choices:ch.map(L), answer:a})),
+
+    ...[["🐷",["peg","pig","pug"],1],["🦇",["bit","but","bat"],2],["🖊️",["pen","pin","pan"],0],["🐛",["bag","bug","big"],1],["🎩",["hot","hut","hat"],2]]
+      .map(([e,ch,a]) => ({sec:"cvc", type:"mcq", prompt:"Look at the picture. Choose the right word.", pic:e,
+        say:"Look at the picture. Choose the right word.", choices:ch.map(T), answer:a})),
+
+    ...[["map",[W("map","🗺️"),W("man","👨"),W("mop","🧽")]],
+        ["leg",[W("log","🪵"),W("leg","🦵"),W("lip","👄")]],
+        ["net",[W("nut","🥜"),W("nap","😴"),W("net","🥅")]],
+        ["six",[W("six","6️⃣"),W("sit","🪑"),W("sun","🌞")]],
+        ["ten",[W("tent","⛺"),W("ten","🔟"),W("tin","🥫")]]]
+      .map(([target,ch]) => ({sec:"listen", type:"listen", prompt:"Listen. Tap the word you hear.", target,
+        say:`Listen carefully. ${target}. ... ${target}.`, choices:ch, answer:ch.findIndex(c=>c.t===target)})),
+
+    ...[["apple","🍎",2],["cat","🐱",1],["banana","🍌",3],["rabbit","🐰",2],["sun","🌞",1]]
+      .map(([w,e,n]) => ({sec:"syl", type:"mcq", prompt:"How many claps (syllables)?", pic:e, big:w,
+        say:`${w}. Clap the word: ${w}. How many claps?`,
+        choices:[1,2,3].map(k=>({t:String(k), lbl:k===1?"clap":"claps", say:k+(k===1?" clap":" claps")})), answer:n-1})),
+
+    ...[[["I","a cat."],"🐱",["have","said","go"],0],
+        [["We","to school."],"🏫",["is","go","me"],1],
+        [["Look","me!"],"👀",["at","the","he"],0],
+        [["She","my friend."],"👧",["are","see","is"],2],
+        [["Come","play with me."],"⚽",["a","and","look"],1]]
+      .map(([[a,b],e,ch,ans]) => ({sec:"sight", type:"mcq", prompt:"Choose the missing word.", pic:e, sentence:[a,b],
+        say:`${a} blank ${b} Which word is missing?`, choices:ch.map(T), answer:ans})),
+
+    {sec:"caps", type:"mcq", wide:true, prompt:"Which name is written correctly?", hint:"Names start with a capital letter.",
+      say:"Which name is written correctly? Names start with a capital letter.", choices:["sara","Sara","sAra"].map(t=>({t,mute:true})), answer:1},
+    {sec:"caps", type:"mcq", wide:true, prompt:"Which sentence is written correctly?", hint:"The word I is always a capital letter.",
+      say:"Which sentence is written correctly? The word I is always a capital letter.", choices:["i like milk.","I like milk.","i Like milk."].map(t=>({t,mute:true})), answer:1},
+    {sec:"caps", type:"mcq", wide:true, prompt:"Which day is written correctly?", hint:"Days of the week start with a capital letter.",
+      say:"Which day is written correctly? Days of the week start with a capital letter.", choices:["Monday","monday","mONDAY"].map(t=>({t,mute:true})), answer:0},
+    {sec:"caps", type:"mcq", wide:true, prompt:"Which place is written correctly?", hint:"Names of places start with a capital letter.",
+      say:"Which place is written correctly? Names of places start with a capital letter.", choices:["egypt","EgYpt","Egypt"].map(t=>({t,mute:true})), answer:2},
+    {sec:"caps", type:"mcq", wide:true, prompt:"Which sentence is written correctly?", hint:"Start with a capital letter. End with a period.",
+      say:"Which sentence is written correctly? Start with a capital letter, and end with a period.", choices:["the sun is hot.","The sun is hot.","the Sun is hot"].map(t=>({t,mute:true})), answer:1},
+    {sec:"caps", type:"mcq", prompt:"Which word needs a capital letter?", hint:"Think: which one is a name?",
+      say:"Which word needs a capital letter? Think: which one is a name?", choices:["dog","omar","ball"].map(T), answer:1},
+
+    {sec:"verbs", type:"multi", points:5, need:5, prompt:"Tap the 5 verbs (action words).",
+      hint:"A verb is something you can DO.",
+      say:"Tap the five verbs. A verb is an action word. It is something you can do.",
+      choices:["run","cat","jump","tree","swim","red","eat","book","read","happy"].map(T), answer:[0,2,4,6,8]},
+
+    ...[["Kim has a ____.",["cat","hen","dog"],1],
+        ["What color is the hen?",["red","black","white"],0],
+        ["Where does the hen live?",["in a tree","in a bus","in a box"],2],
+        ["What does Kim take to Mom?",["an egg","a hat","a cake"],0],
+        ["What does Mom make?",["a bed","a cake","a box"],1]]
+      .map(([q,ch,ans]) => ({sec:"reading", type:"mcq", story:true, points:2, prompt:q, wide:true,
+        say:q.replace("____","blank"), choices:ch.map(T), answer:ans})),
+
+    ...[[["The","hen","is","red"],[3,1,0,2]],
+        [["I","can","see","a","cat"],[4,2,0,3,1]],
+        [["We","go","to","school"],[3,0,2,1]],
+        [["Kim","has","a","pen"],[3,2,0,1]]]
+      .map(([words,shuf]) => ({sec:"order", type:"order", prompt:"Tap the words in order to make a sentence.",
+        words, pool:shuf.map(i=>words[i]),
+        say:"Tap the words in the right order to make a sentence. The words are: " + shuf.map(i=>words[i]).join(", ") + "."})),
+
+    ...[["🐱",3,["cat","cats"],1],["🍎",1,["apple","apples"],0],["🐶",2,["dog","dogs"],1],["⭐",4,["star","stars"],1],["🎈",1,["balloon","balloons"],0]]
+      .map(([e,n,ch,a]) => ({sec:"plural", type:"mcq", prompt:"Choose the right word for the picture.", html:`<div class="row-emo">${e.repeat(n)}</div>`,
+        say:"Look at the picture. Is it one, or more than one? Choose the right word.", choices:ch.map(T), answer:a, key:ch[a]})),
+  ]
+};
+
+/* ============================================================
+   MATH
+   ============================================================ */
+const N = (k) => ({t:String(k), say:String(k)});
+const CMP = [{t:">",lbl:"greater than",say:"greater than"},{t:"<",lbl:"less than",say:"less than"},{t:"=",lbl:"equal to",say:"equal to"}];
+
+const MATH = {
+  id:"math", name:"Math", full:"Mathematics", icon:"🔢", cls:"ma",
+  sections:[
+    {id:"count",  title:"Counting",            icon:"🍎"},
+    {id:"order",  title:"Before, After, Between", icon:"↔️"},
+    {id:"cmp",    title:"Compare Numbers",     icon:"⚖️"},
+    {id:"pv",     title:"Tens and Ones",       icon:"🧱"},
+    {id:"add",    title:"Addition",            icon:"➕"},
+    {id:"sub",    title:"Subtraction",         icon:"➖"},
+    {id:"word",   title:"Word Problems",       icon:"📝"},
+    {id:"shapes", title:"Shapes",              icon:"🔺"},
+    {id:"pat",    title:"Patterns & Order",    icon:"🔁"},
+    {id:"meas",   title:"Measurement",         icon:"📏"},
+    {id:"skip",   title:"Skip Counting",       icon:"🦘"},
+  ],
+  q:[
+    ...[["🍎",7],["⭐",9],["🐟",12],["🎈",15],["🌸",18]]
+      .map(([e,n]) => ({sec:"count", type:"num", prompt:"How many? Count and write the number.", html:grp(e,n),
+        say:"Count the pictures. How many are there? Write the number.", answer:n})),
+
+    {sec:"order", type:"num", prompt:"What number comes AFTER 19?", big:"19, __", say:"What number comes after nineteen?", answer:20},
+    {sec:"order", type:"num", prompt:"What number comes BEFORE 40?", big:"__, 40", say:"What number comes before forty?", answer:39},
+    {sec:"order", type:"num", prompt:"What number is BETWEEN 56 and 58?", big:"56, __, 58", say:"What number is between fifty six and fifty eight?", answer:57},
+    {sec:"order", type:"num", prompt:"What is 1 more than 89?", big:"89 + 1", say:"What is one more than eighty nine?", answer:90},
+    {sec:"order", type:"num", prompt:"What is 10 more than 23?", big:"23 + 10", say:"What is ten more than twenty three?", answer:33},
+
+    ...[[23,32,1],[15,15,2],[48,41,0],[9,19,1],[70,7,0]]
+      .map(([a,b,ans]) => ({sec:"cmp", type:"mcq", prompt:"Choose >, < or =", html:`<div class="eq">${a} <span class="gap" style="min-width:60px"></span> ${b}</div>`,
+        say:`Compare ${a} and ${b}. Is ${a} greater than, less than, or equal to ${b}?`, choices:CMP, answer:ans, key:`${a} ? ${b}`})),
+
+    ...[[2,5],[4,0],[3,8]].map(([t,o]) => ({sec:"pv", type:"num", prompt:"What number is shown?", html:blocks(t,o),
+        hint:"A long bar is 1 ten. A small square is 1 one.",
+        say:"Count the tens and the ones. A long bar is one ten. A small square is one one. What number is shown?", answer:t*10+o})),
+    {sec:"pv", type:"mcq", prompt:"How many TENS are in 56?", big:"56", say:"How many tens are in fifty six?", choices:[5,6,56].map(N), answer:0},
+    {sec:"pv", type:"mcq", prompt:"Which number has 7 tens and 2 ones?", say:"Which number has seven tens and two ones?", choices:[27,72,702].map(N), answer:1},
+
+    {sec:"add", type:"num", prompt:"Add.", html:`<div style="display:flex;align-items:center;justify-content:center;gap:4px">${grp("🍓",3)}<span class="plus">+</span>${grp("🍓",4)}</div>`, say:"Three strawberries plus four strawberries. How many in all?", answer:7, key:"3 + 4"},
+    ...[[5,5],[8,2],[6,3],[9,6],[7,7]].map(([a,b]) => ({sec:"add", type:"num", prompt:"Add.", html:`<div class="eq">${a} + ${b} =<span class="gap"></span></div>`,
+        say:`${a} plus ${b} equals?`, answer:a+b, key:`${a} + ${b}`})),
+
+    {sec:"sub", type:"num", prompt:"Subtract.", html:grp("🐦",6,2), hint:"6 birds. 2 birds fly away.", say:"There are six birds. Two birds fly away. How many birds are left?", answer:4, key:"6 − 2"},
+    ...[[9,3],[10,4],[7,7],[12,5],[15,10]].map(([a,b]) => ({sec:"sub", type:"num", prompt:"Subtract.", html:`<div class="eq">${a} − ${b} =<span class="gap"></span></div>`,
+        say:`${a} minus ${b} equals?`, answer:a-b, key:`${a} − ${b}`})),
+
+    ...[["Sara has 5 apples. She gets 3 more. How many apples does she have now?","🍎",8],
+        ["There are 9 birds on a tree. 4 birds fly away. How many birds are left?","🐦",5],
+        ["Omar has 6 red balls and 6 blue balls. How many balls does he have in all?","⚽",12],
+        ["There are 10 cookies. Ali eats 3 cookies. How many cookies are left?","🍪",7],
+        ["4 cats and 5 dogs play in the park. How many animals are there in all?","🐱🐶",9]]
+      .map(([q,e,a]) => ({sec:"word", type:"num", points:2, prompt:"Read and solve.", story2:q, pic:e, say:q, answer:a, key:q})),
+
+    {sec:"shapes", type:"mcq", prompt:"Which shape is a triangle?", say:"Which shape is a triangle?",
+      choices:[{t:"square",h:shp("square"),mute:true},{t:"triangle",h:shp("triangle"),mute:true},{t:"circle",h:shp("circle"),mute:true}], answer:1},
+    {sec:"shapes", type:"mcq", prompt:"Which shape is a rectangle?", say:"Which shape is a rectangle?",
+      choices:[{t:"circle",h:shp("circle"),mute:true},{t:"hexagon",h:shp("hexagon"),mute:true},{t:"rectangle",h:shp("rectangle"),mute:true}], answer:2},
+    {sec:"shapes", type:"num", prompt:"How many sides does a triangle have?", html:shp("triangle"), say:"How many sides does a triangle have?", answer:3},
+    {sec:"shapes", type:"num", prompt:"How many corners does a square have?", html:shp("square"), say:"How many corners does a square have?", answer:4},
+    {sec:"shapes", type:"mcq", prompt:"Which one is shaped like a sphere (ball)?", say:"Which one is shaped like a sphere? A sphere is round like a ball.",
+      choices:[W("dice","🎲"),W("ball","⚽"),W("box","📦")], answer:1},
+
+    {sec:"pat", type:"mcq", prompt:"What comes next?", html:`<div class="row-emo">🔴🔵🔴🔵🔴 ❓</div>`, say:"Red, blue, red, blue, red. What comes next?",
+      choices:[{t:"🔴",say:"red"},{t:"🔵",say:"blue"},{t:"🟢",say:"green"}].map(c=>({...c,e:c.t,t:""})), answer:1, key:"🔴🔵🔴🔵🔴 ?", ans:["red","blue","green"]},
+    {sec:"pat", type:"mcq", prompt:"What comes next?", html:`<div class="row-emo">🍎🍌🍌🍎🍌🍌🍎 ❓</div>`, say:"Apple, banana, banana, apple, banana, banana, apple. What comes next?",
+      choices:[W("apple","🍎"),W("banana","🍌"),W("grapes","🍇")], answer:1},
+    {sec:"pat", type:"mcq", prompt:"Which animal is THIRD?", html:`<div class="ordinal"><span>🐶</span><span>🐱</span><span>🐰</span><span>🐸</span><span>🐻</span></div><div class="hint" style="margin-top:6px">start ➡️</div>`,
+      say:"Look at the line of animals. Start from the left. Which animal is third?", choices:[W("cat","🐱"),W("rabbit","🐰"),W("frog","🐸")], answer:1},
+    {sec:"pat", type:"mcq", prompt:"The dog is ________ in the line.", html:`<div class="ordinal"><span>🐶</span><span>🐱</span><span>🐰</span><span>🐸</span><span>🐻</span></div>`,
+      say:"Look at the line. The dog is blank in the line.", choices:["first","second","fifth"].map(T), answer:0},
+
+    {sec:"meas", type:"mcq", wide:true, prompt:"Which ribbon is LONGER?", say:"Which ribbon is longer?",
+      choices:[{t:"red ribbon",h:rib(200,"#e74c3c"),say:"the red ribbon"},{t:"blue ribbon",h:rib(110,"#3498db"),say:"the blue ribbon"}], answer:0},
+    {sec:"meas", type:"mcq", wide:true, prompt:"Which ribbon is the SHORTEST?", say:"Which ribbon is the shortest?",
+      choices:[{t:"green ribbon",h:rib(150,"#27ae60"),say:"the green ribbon"},{t:"purple ribbon",h:rib(60,"#8e44ad"),say:"the purple ribbon"},{t:"orange ribbon",h:rib(110,"#e67e22"),say:"the orange ribbon"}], answer:1},
+    {sec:"meas", type:"mcq", prompt:"Which animal is the HEAVIEST?", say:"Which animal is the heaviest?", choices:[W("mouse","🐭"),W("cat","🐱"),W("elephant","🐘")], answer:2},
+    {sec:"meas", type:"mcq", prompt:"Which animal is the TALLEST?", say:"Which animal is the tallest?", choices:[W("giraffe","🦒"),W("dog","🐶"),W("hen","🐔")], answer:0},
+
+    ...[["Count by 10s:","10, 20, 30, __","Count by tens. ten, twenty, thirty, what comes next?",40],
+        ["Count by 5s:","5, 10, 15, __","Count by fives. five, ten, fifteen, what comes next?",20],
+        ["Count by 2s:","2, 4, 6, __","Count by twos. two, four, six, what comes next?",8],
+        ["Count back:","10, 9, 8, __","Count back. ten, nine, eight, what comes next?",7],
+        ["Count by 10s:","50, 60, 70, __","Count by tens. fifty, sixty, seventy, what comes next?",80]]
+      .map(([p,b,s,a]) => ({sec:"skip", type:"num", prompt:p, big:b, say:s, answer:a})),
+  ]
+};
+
+const EXAMS = {english:ENGLISH, math:MATH};
+for (const ex of Object.values(EXAMS)) {
+  ex.q.forEach((q,i)=>{ q.n=i+1; if(!q.points) q.points=1; });
+  ex.total = ex.q.reduce((s,q)=>s+q.points,0);
+}
+
+/* ============================================================
+   STATE
+   ============================================================ */
+const KEY = "g1-term1-modelB-v1";
+const freshEx = () => ({idx:0, ans:{}, done:false});
+const fresh = () => ({screen:"home", cur:null, name:"", cls:"", auto:true, rate:0.85, ex:{english:freshEx(), math:freshEx()}});
+let S = load() || fresh();
+function load(){ try{ return JSON.parse(localStorage.getItem(KEY)); }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem(KEY, JSON.stringify(S)); }catch(e){} }
+const X = () => EXAMS[S.cur];
+const P = () => S.ex[S.cur];
+
+/* ============================================================
+   SPEECH
+   ============================================================ */
+const synth = ("speechSynthesis" in window) ? window.speechSynthesis : null;
+let voice = null;
+function pickVoice(){
+  if(!synth) return;
+  const vs = synth.getVoices();
+  const us = vs.filter(v=>/^en[-_]US/i.test(v.lang)), en = vs.filter(v=>/^en/i.test(v.lang));
+  const pref = /Samantha|Google US|Aria|Jenny|Ava|Natural|Zira/i;
+  voice = us.find(v=>pref.test(v.name)) || us[0] || en.find(v=>pref.test(v.name)) || en[0] || null;
+}
+if(synth){ pickVoice(); synth.onvoiceschanged = pickVoice; }
+let speakingEl = null;
+function speak(text, el){
+  if(!synth || !text) return;
+  try{
+    synth.cancel();
+    if(speakingEl) speakingEl.classList.remove("speaking");
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = "en-US"; if(voice) u.voice = voice; u.rate = S.rate; u.pitch = 1.05;
+    if(el){ speakingEl = el; el.classList.add("speaking"); u.onend = u.onerror = ()=>el.classList.remove("speaking"); }
+    setTimeout(()=>synth.speak(u), 60);
+  }catch(e){}
+}
+
+/* ============================================================
+   HELPERS
+   ============================================================ */
+const $ = (s,r=document)=>r.querySelector(s);
+const esc = s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const secOf = id=>X().sections.find(s=>s.id===id);
+function toast(m){ const t=$("#toast"); t.textContent=m; t.classList.add("show"); clearTimeout(toast._t); toast._t=setTimeout(()=>t.classList.remove("show"),1800); }
+function answeredIn(ex, st, q){
+  const a = st.ans[q.n];
+  if(q.type==="multi") return Array.isArray(a) && a.length>0;
+  if(q.type==="order") return Array.isArray(a) && a.length===q.words.length;
+  if(q.type==="num") return typeof a==="string" && a.length>0;
+  return a!==undefined && a!==null;
+}
+function scoreIn(st, q){
+  const a = st.ans[q.n];
+  if(q.type==="multi"){
+    if(!Array.isArray(a)) return 0;
+    const good=a.filter(i=>q.answer.includes(i)).length, bad=a.length-good;
+    return Math.max(0, Math.min(q.points, good-bad));
+  }
+  if(q.type==="order") return Array.isArray(a) && a.map(i=>q.pool[i]).join(" ")===q.words.join(" ") ? q.points : 0;
+  if(q.type==="num") return typeof a==="string" && a!=="" && Number(a)===q.answer ? q.points : 0;
+  return a===q.answer ? q.points : 0;
+}
+const answered = q => answeredIn(X(), P(), q);
+const scoreQ = q => scoreIn(P(), q);
+function results(exId){
+  const ex=EXAMS[exId], st=S.ex[exId];
+  const got = ex.q.reduce((s,q)=>s+scoreIn(st,q),0), pct=Math.round(100*got/ex.total);
+  const stars = pct>=90?5:pct>=75?4:pct>=60?3:pct>=40?2:1;
+  const level = pct>=90?"Excellent!":pct>=75?"Very good!":pct>=60?"Good!":pct>=50?"Pass – keep practicing!":"Needs more practice";
+  return {got,pct,stars,level,total:ex.total};
+}
+const spkBtn = (cls="")=>`<button class="spk ${cls}" data-spk aria-label="Listen" title="Listen">🔊</button>`;
+
+/* ============================================================
+   RENDER
+   ============================================================ */
+function render(){
+  save();
+  document.body.className = S.cur==="math" && S.screen!=="home" ? "math" : "";
+  const app=$("#app");
+  app.innerHTML = S.screen==="home"?viewHome(): S.screen==="q"?viewQ(): S.screen==="review"?viewReview(): viewResult();
+  window.scrollTo({top:0});
+}
+
+function topBar(){
+  return `<div class="bar">
+    <div class="title"><span class="emo">${X().icon}</span> Grade 1 ${X().name}<span class="hide-sm"> • First Term</span></div>
+    <button class="pill ${S.auto?"on":""}" data-act="auto"><span class="emo">${S.auto?"🔊":"🔇"}</span> Auto read: ${S.auto?"ON":"OFF"}</button>
+    <button class="pill" data-act="rate"><span class="emo">${S.rate<0.8?"🐢":"🐇"}</span> ${S.rate<0.8?"Slow":"Normal"}</button>
+  </div>`;
+}
+
+function subjCard(id){
+  const ex=EXAMS[id], st=S.ex[id];
+  const n = ex.q.filter(q=>answeredIn(ex,st,q)).length;
+  let status = "Not started", btn = "Start ▶";
+  if(st.done){ const r=results(id); status=`Score: ${r.got} / ${r.total}`; btn="See result"; }
+  else if(n){ status=`In progress: ${n} / ${ex.q.length}`; btn="Continue ▶"; }
+  return `<div class="subj ${ex.cls}">
+    <span class="emo">${ex.icon}</span><b>${ex.name}</b>
+    <small>${ex.q.length} questions • ${ex.total} marks • ${ex.sections.length} parts</small>
+    <span class="st">${status}</span>
+    <button class="btn ${id==="math"?"":"green"}" style="${id==="math"?"background:#7a4fd6;box-shadow:0 4px 0 #5b37a8":""};width:100%" data-open="${id}">${btn}</button>
+  </div>`;
+}
+
+function viewHome(){
+  return `<div class="card hero">
+    <div class="emo" style="font-size:60px">🏫📚</div>
+    <h1>Grade 1 – First Term Exam</h1>
+    <div class="sub">Model B • English &amp; Math</div>
+    <div class="form">
+      <label>Student name<input id="name" value="${esc(S.name)}" autocomplete="off" placeholder="Your name"></label>
+      <label>Class<input id="cls" value="${esc(S.cls)}" autocomplete="off" placeholder="1A"></label>
+    </div>
+    <div class="subjects">${subjCard("english")}${subjCard("math")}</div>
+    ${synth?`<div class="nav" style="justify-content:center"><button class="btn ghost" data-act="test"><span class="emo">🔊</span> Test the sound</button></div>`
+      :`<div class="notice">Read-aloud is not supported in this browser. Please use Chrome, Edge or Safari to hear the questions.</div>`}
+    <div class="ar">اكتب الاسم واختار المادة • اضغط على 🔊 لسماع السؤال أو أي اختيار • في الرياضيات اكتب الرقم بالأزرار</div>
+  </div>`;
+}
+
+function viewQ(){
+  const ex=X(), st=P(), q=ex.q[st.idx], sec=secOf(q.sec), si=ex.sections.indexOf(sec)+1;
+  const pct=Math.round(100*ex.q.filter(answered).length/ex.q.length), a=st.ans[q.n];
+  let stage="", body="";
+  if(q.story) stage += `<div class="story"><div class="hd">${spkBtn("sm")} <span>${ex.story.title}</span> <span class="emo">${ex.story.pic}</span></div>${esc(ex.story.text)}</div>`;
+  if(q.story2) stage += `<div class="story" style="font-size:24px"><div class="hd">${spkBtn("sm")} <span class="emo" style="font-size:30px">${q.pic}</span></div>${esc(q.story2)}</div>`;
+  if(q.type==="listen") stage += `<div class="stage"><button class="listen-btn" data-act="play"><span class="emo">🔊</span> Play the word</button></div>`;
+  let s="";
+  if(q.pic && !q.story2) s += `<div class="pic emo">${q.pic}</div>`;
+  if(q.big) s += `<div class="big">${esc(q.big)}</div>`;
+  if(q.html) s += q.html;
+  if(q.sentence) s += `<div class="sentence">${esc(q.sentence[0])}<span class="gap">${a!==undefined?esc(q.choices[a].t):""}</span>${esc(q.sentence[1])}</div>`;
+  if(s) stage += `<div class="stage">${s}</div>`;
+
+  if(q.type==="mcq"||q.type==="listen"){
+    body = `<div class="choices ${q.wide?"wide":""}">${q.choices.map((c,i)=>`
+      <button class="choice ${q.wide?"long":""} ${a===i?"sel":""}" data-pick="${i}">
+        ${c.h?c.h:""}${c.e?`<span class="emo">${c.e}</span>`:""}${c.t&&!c.h?`<span>${esc(c.t)}</span>`:""}${c.lbl?`<span class="lbl">${c.lbl}</span>`:""}
+        ${c.mute?"":`<span class="spk sm" data-cspk="${i}" role="button" aria-label="Listen">🔊</span>`}
+      </button>`).join("")}</div>`;
+  } else if(q.type==="multi"){
+    const sel=Array.isArray(a)?a:[];
+    body = `<div class="hint">${q.hint} • Selected: <b>${sel.length}</b> / ${q.need}</div>
+      <div class="chips">${q.choices.map((c,i)=>`<button class="choice ${sel.includes(i)?"sel":""}" data-toggle="${i}">${esc(c.t)}
+        <span class="spk sm" data-cspk="${i}" role="button" aria-label="Listen">🔊</span></button>`).join("")}</div>`;
+  } else if(q.type==="order"){
+    const used=Array.isArray(a)?a:[];
+    body = `<div class="slots">${used.length?used.map((pi,k)=>`<button class="tok" data-unplace="${k}">${esc(q.pool[pi])}${used.length===q.words.length&&k===used.length-1?"<b>.</b>":""}</button>`).join(""):`<span class="ph">Tap the words below…</span>`}</div>
+      <div class="hint" style="text-align:center">Tap a word in the box to take it back.</div>
+      <div class="pool">${q.pool.map((w,i)=>`<button class="tok ${used.includes(i)?"used":""}" data-place="${i}">${esc(w)}</button>`).join("")}</div>
+      <div class="nav" style="justify-content:center;margin-top:12px"><button class="btn ghost" data-act="clear">↺ Clear</button></div>`;
+  } else if(q.type==="num"){
+    const v=typeof a==="string"?a:"";
+    body = `<div class="numbox ${v?"":"empty"}">${v||"?"}</div>
+      <div class="pad">${[1,2,3,4,5,6,7,8,9,0].map(d=>`<button data-key="${d}">${d}</button>`).join("")}</div>
+      <div class="pad" style="grid-template-columns:1fr;margin-top:10px"><button class="del" data-key="del">⌫ Delete</button></div>`;
+  }
+  const last = st.idx===ex.q.length-1;
+  return `${topBar()}
+  <div class="progress"><div style="width:${pct}%"></div></div>
+  <div class="card">
+    <div class="sec"><span class="badge"><span class="emo">${sec.icon}</span> Part ${si}: ${sec.title}</span>
+      <span class="count">Question ${q.n} of ${ex.q.length} • ${q.points} mark${q.points>1?"s":""}</span></div>
+    <div class="prompt">${spkBtn()}<span>${esc(q.prompt)}</span></div>
+    ${q.hint && q.type!=="multi"?`<div class="hint">${q.hint}</div>`:""}
+    ${stage}${body}
+  </div>
+  <div class="nav">
+    <button class="btn ghost" data-act="prev" ${st.idx===0?"disabled":""}>◀ Back</button>
+    <button class="btn ghost" data-act="review">☰</button>
+    <button class="btn grow ${last?"orange":""}" data-act="next">${last?"Finish ✔":"Next ▶"}</button>
+  </div>`;
+}
+
+function viewReview(){
+  const ex=X(), miss=ex.q.filter(q=>!answered(q));
+  return `${topBar()}<div class="card">
+    <div class="prompt"><span class="emo" style="font-size:34px">📝</span> Check your answers</div>
+    <div>${miss.length?`You did not answer <b style="color:var(--red)">${miss.length}</b> question${miss.length>1?"s":""}. Tap a red number to go back.`:`Great! You answered all the questions. <span class="emo">🎉</span>`}</div>
+    ${ex.sections.map((s,i)=>`<div style="margin-top:12px;font-weight:700;font-size:17px"><span class="emo">${s.icon}</span> Part ${i+1}: ${s.title}</div>
+      <div class="grid-nums">${ex.q.filter(q=>q.sec===s.id).map(q=>`<button class="${answered(q)?"done":"miss"}" data-go="${q.n-1}">${q.n}</button>`).join("")}</div>`).join("")}
+    <div class="nav">
+      <button class="btn ghost grow" data-act="back">◀ Back to questions</button>
+      <button class="btn green grow" data-act="submit">Submit ✔</button>
+    </div>
+  </div>`;
+}
+
+function answerText(q,a){
+  if(a===undefined||a===null||a===""||(Array.isArray(a)&&!a.length)) return "—";
+  if(q.type==="multi") return a.map(i=>q.choices[i].t).join(", ");
+  if(q.type==="order") return a.map(i=>q.pool[i]).join(" ")+".";
+  if(q.type==="num") return a;
+  const c=q.choices[a]; return (c.say&&!c.t?c.say:c.t)+(c.lbl&&c.t.length<=2?` (${c.lbl})`:"");
+}
+function correctText(q){
+  if(q.type==="multi") return q.answer.map(i=>q.choices[i].t).join(", ");
+  if(q.type==="order") return q.words.join(" ")+".";
+  if(q.type==="num") return String(q.answer);
+  const c=q.choices[q.answer]; return (c.say&&!c.t?c.say:c.t)+(c.lbl&&c.t.length<=2?` (${c.lbl})`:"");
+}
+function qLabel(q){
+  if(q.key) return `${q.prompt} — ${q.key}`;
+  if(q.big) return `${q.prompt} ${q.big}`;
+  if(q.sentence) return `${q.sentence[0]} ___ ${q.sentence[1]}`;
+  if(q.type==="listen") return `${q.prompt} (word: ${q.target})`;
+  return q.prompt;
+}
+
+function viewResult(){
+  const ex=X(), r=results(S.cur);
+  return `<div class="card hero">
+    <div class="emo" style="font-size:60px">${r.stars>=4?"🏆":r.stars>=3?"🎉":"💪"}</div>
+    <h1>${esc(r.level)}</h1>
+    <div class="sub">${ex.full} • ${esc(S.name||"Student")}${S.cls?` • Class ${esc(S.cls)}`:""}</div>
+    <div class="score-big">${r.got} / ${r.total}</div>
+    <div class="stars">${"⭐".repeat(r.stars)}${"☆".repeat(5-r.stars)}</div>
+    <div class="sub">${r.pct}%</div>
+    <table><tr><th>Part</th><th>Score</th></tr>
+      ${ex.sections.map((s,i)=>{const qs=ex.q.filter(q=>q.sec===s.id);
+        return `<tr><td><span class="emo">${s.icon}</span> ${i+1}. ${s.title}</td><td><b>${qs.reduce((t,q)=>t+scoreQ(q),0)}</b> / ${qs.reduce((t,q)=>t+q.points,0)}</td></tr>`;}).join("")}
+      <tr><th>Total</th><th>${r.got} / ${r.total}</th></tr>
+    </table>
+    <div class="nav">
+      <button class="btn ghost grow" data-act="copy">📋 Copy result</button>
+      <button class="btn ghost grow" data-act="answers">See answers</button>
+    </div>
+    <div class="nav">
+      <button class="btn ghost grow" data-act="home">🏠 Subjects</button>
+      <button class="btn grow" data-act="restart">New attempt</button>
+    </div>
+    <div id="answers" style="display:none;text-align:left;margin-top:14px">
+      ${ex.q.map(q=>{const p=scoreQ(q), ok=p===q.points;
+        return `<div class="rv ${ok?"ok":"bad"}"><b>${q.n}.</b> ${esc(qLabel(q))}<br>
+          Your answer: <b class="${ok?"c":"w"}">${esc(answerText(q,P().ans[q.n]))}</b> ${ok?"✅":`❌ &nbsp; Correct: <b class="c">${esc(correctText(q))}</b>`}
+          <span style="float:right;color:var(--muted)">${p}/${q.points}</span></div>`;}).join("")}
+    </div>
+  </div>`;
+}
+
+/* ============================================================
+   EVENTS
+   ============================================================ */
+function go(i){ const ex=X(); P().idx=Math.max(0,Math.min(ex.q.length-1,i)); S.screen="q"; render(); autoRead(); }
+function autoRead(){ if(S.auto && S.screen==="q"){ const q=X().q[P().idx]; speak(q.say, $(".prompt .spk")); } }
+function numKey(k){
+  const q=X().q[P().idx]; let v=typeof P().ans[q.n]==="string"?P().ans[q.n]:"";
+  if(k==="del") v=v.slice(0,-1); else if(v.length<3) v=(v==="0"?"":v)+k;
+  P().ans[q.n]=v; render(); if(k!=="del" && v) speak(v);
+}
+
+document.addEventListener("keydown",(ev)=>{
+  if(S.screen!=="q") return;
+  const q=X().q[P().idx];
+  if(q.type!=="num") return;
+  if(/^[0-9]$/.test(ev.key)) numKey(ev.key);
+  else if(ev.key==="Backspace") numKey("del");
+  else if(ev.key==="Enter") $('[data-act="next"]').click();
+});
+
+$("#app").addEventListener("click",(ev)=>{
+  const t=ev.target.closest("[data-cspk],[data-spk],[data-act],[data-pick],[data-toggle],[data-place],[data-unplace],[data-go],[data-key],[data-open]");
+  if(!t) return;
+  if(t.dataset.open!==undefined){
+    S.name=$("#name").value.trim(); S.cls=$("#cls").value.trim();
+    if(!S.name){ $("#name").focus(); toast("Please write your name first ✍️"); return; }
+    S.cur=t.dataset.open;
+    if(P().done){ S.screen="result"; render(); } else go(P().idx);
+    return;
+  }
+  const q = S.cur && S.screen==="q" ? X().q[P().idx] : null;
+  if(t.dataset.cspk!==undefined){ ev.stopPropagation(); const c=q.choices[+t.dataset.cspk]; speak(c.say||c.t, t); return; }
+  if(t.dataset.spk!==undefined){
+    if(t.closest(".story") && q.story) speak(X().story.title+". "+X().story.text, t); else speak(q.say, t);
+    return;
+  }
+  if(t.dataset.pick!==undefined){ P().ans[q.n]=+t.dataset.pick; render(); return; }
+  if(t.dataset.key!==undefined){ numKey(t.dataset.key); return; }
+  if(t.dataset.toggle!==undefined){
+    const i=+t.dataset.toggle, cur=Array.isArray(P().ans[q.n])?P().ans[q.n]:[];
+    P().ans[q.n]=cur.includes(i)?cur.filter(x=>x!==i):[...cur,i]; render(); return;
+  }
+  if(t.dataset.place!==undefined){
+    const cur=Array.isArray(P().ans[q.n])?P().ans[q.n]:[], i=+t.dataset.place;
+    if(!cur.includes(i)){ P().ans[q.n]=[...cur,i]; speak(q.pool[i]); } render(); return;
+  }
+  if(t.dataset.unplace!==undefined){ const cur=P().ans[q.n].slice(); cur.splice(+t.dataset.unplace,1); P().ans[q.n]=cur; render(); return; }
+  if(t.dataset.go!==undefined){ go(+t.dataset.go); return; }
+
+  switch(t.dataset.act){
+    case "auto": S.auto=!S.auto; if(!S.auto&&synth) synth.cancel(); render(); break;
+    case "rate": S.rate=S.rate<0.8?0.85:0.65; render(); speak(S.rate<0.8?"Slow voice.":"Normal voice."); break;
+    case "test": speak("Hello! I will read the questions for you. Let's start!", t); break;
+    case "home": S.screen="home"; S.cur=null; render(); break;
+    case "restart": S.ex[S.cur]=freshEx(); S.screen="home"; S.cur=null; render(); break;
+    case "prev": go(P().idx-1); break;
+    case "next": if(P().idx===X().q.length-1){ S.screen="review"; render(); speak("Check your answers, then press submit."); } else go(P().idx+1); break;
+    case "review": S.screen="review"; render(); break;
+    case "back": go(P().idx); break;
+    case "play": speak(q.target+". ... "+q.target+".", t); break;
+    case "clear": P().ans[q.n]=[]; render(); break;
+    case "submit": {
+      const miss=X().q.filter(x=>!answered(x)).length;
+      if(miss && !t.dataset.sure){ t.dataset.sure="1"; t.textContent=`Submit anyway (${miss} empty) ✔`; toast("Some questions are empty"); return; }
+      P().done=true; S.screen="result"; render();
+      const r=results(S.cur); speak(`${r.level} Your score is ${r.got} out of ${r.total}.`); break;
+    }
+    case "answers": { const el=$("#answers"); el.style.display=el.style.display==="none"?"block":"none"; break; }
+    case "copy": {
+      const ex=X(), r=results(S.cur);
+      const lines=[`Grade 1 ${ex.full} – First Term Exam (Model B)`,`Name: ${S.name}${S.cls?"  |  Class: "+S.cls:""}`,`Score: ${r.got}/${r.total} (${r.pct}%) – ${r.level}`,
+        ...ex.sections.map((s,i)=>{const qs=ex.q.filter(q=>q.sec===s.id);return `${i+1}. ${s.title}: ${qs.reduce((x,q)=>x+scoreQ(q),0)}/${qs.reduce((x,q)=>x+q.points,0)}`;})];
+      const txt=lines.join("\n");
+      (navigator.clipboard?navigator.clipboard.writeText(txt):Promise.reject()).then(()=>toast("Result copied ✅")).catch(()=>{
+        const ta=document.createElement("textarea"); ta.value=txt; document.body.appendChild(ta); ta.select();
+        try{ document.execCommand("copy"); toast("Result copied ✅"); }catch(e){ toast("Copy not allowed here"); } ta.remove();
+      });
+      break;
+    }
+  }
+});
+
+if(S.screen!=="home" && S.screen!=="result"){ S.screen="home"; S.cur=null; }
+if(S.screen==="result" && !S.cur) S.screen="home";
+render();
+</script>
+</body>
+</html>
